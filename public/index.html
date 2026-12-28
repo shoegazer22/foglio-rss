@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light" data-font-size="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Foglio — Edizione Low-Noise</title>
+  <meta name="description" content="Lettore RSS personale low-noise. Edizione quotidiana finita, senza sovraccarico." />
+
+  <!-- PWA & Apple iPadOS / iOS Home Screen -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FAF8F4" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="meta-apple-status" />
+  <meta name="apple-mobile-web-app-title" content="Foglio" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+
+  <!-- Editorial Typography (with graceful local Georgia / system fallbacks offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell" data-mobile-view="list">
+    <!-- Backdrop for tablet portrait drawer -->
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- COLUMN 1: SIDEBAR -->
+    <aside id="sidebar" class="pane pane-sidebar" aria-label="Navigazione sezioni">
+      <div class="sidebar-header">
+        <div class="masthead">
+          <span class="masthead-title">Foglio</span>
+          <span class="masthead-sub" id="masthead-date">Edizione quotidiana</span>
+        </div>
+        <button
+          type="button"
+          id="btn-close-sidebar"
+          class="icon-btn mobile-only-close"
+          aria-label="Chiudi menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+          <p class="nav-group-label">Edizione</p>
+          <button type="button" class="nav-item active" data-view="today">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span>Oggi</span>
+          </button>
+          <button type="button" class="nav-item" data-view="saved">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span>Salvati per dopo</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-label">Letture</p>
+          <button type="button" class="nav-item" data-view="saggi-e-idee">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span>Saggi &amp; Idee</span>
+          </button>
+          <button type="button" class="nav-item" data-view="economia-e-news">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>
+            <span>Economia &amp; News</span>
+          </button>
+          <button type="button" class="nav-item" data-view="oggi-news">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>Oggi - News</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-label">Scaffale opzionale</p>
+          <button type="button" class="nav-item" data-view="podcast">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+            <span>Podcast</span>
+          </button>
+          <button type="button" class="nav-item" data-view="video">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+            <span>Video</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="control-block">
+          <span class="control-label">Tema</span>
+          <div class="segmented-control" role="group" aria-label="Selezione tema">
+            <button type="button" class="seg-btn" data-set-theme="light">Chiaro</button>
+            <button type="button" class="seg-btn" data-set-theme="sepia">Seppia</button>
+            <button type="button" class="seg-btn" data-set-theme="dark">Scuro</button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="control-label">Testo</span>
+          <div class="segmented-control" role="group" aria-label="Dimensione testo">
+            <button type="button" class="seg-btn" data-set-size="sm" aria-label="Piccolo">A−</button>
+            <button type="button" class="seg-btn" data-set-size="md" aria-label="Normale">A</button>
+            <button type="button" class="seg-btn" data-set-size="lg" aria-label="Grande">A+</button>
+            <button type="button" class="seg-btn" data-set-size="xl" aria-label="Molto grande">A++</button>
+          </div>
+        </div>
+
+        <p class="edition-meta" id="edition-updated">Caricamento edizione…</p>
+      </div>
+    </aside>
+
+    <!-- COLUMN 2: ARTICLE LIST -->
+    <section id="list-pane" class="pane pane-list" aria-label="Elenco articoli">
+      <header class="list-header">
+        <div class="list-header-top">
+          <button
+            type="button"
+            id="btn-open-sidebar"
+            class="icon-btn nav-toggle-btn"
+            aria-label="Apri sezioni"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+          <div class="list-title-wrap">
+            <h1 id="list-title" class="list-title">Oggi</h1>
+            <p id="list-subtitle" class="list-subtitle">Edizione finita · 30–45 minuti</p>
+          </div>
+        </div>
+
+        <div class="list-actions">
+          <button type="button" id="btn-toggle-read-filter" class="subtle-btn">
+            Mostra già letti
+          </button>
+          <button type="button" id="btn-mark-section-read" class="subtle-btn subtle-btn-accent">
+            Segna sezione come letta
+          </button>
+        </div>
+      </header>
+
+      <div id="article-list" class="article-list" role="list">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- COLUMN 3: READING VIEW -->
+    <main id="reader-pane" class="pane pane-reader" aria-label="Vista lettura">
+      <div class="reader-toolbar" id="reader-toolbar">
+        <button type="button" id="btn-back-to-list" class="back-btn" aria-label="Torna all'elenco">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Indietro</span>
+        </button>
+
+        <div class="reader-toolbar-actions" id="reader-actions" hidden>
+          <button type="button" id="btn-toggle-read" class="toolbar-btn" title="Segna come letto">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="btn-toggle-read-label">Letto</span>
+          </button>
+          <button type="button" id="btn-toggle-save" class="toolbar-btn" title="Salva per dopo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span id="btn-toggle-save-label">Salva</span>
+          </button>
+          <a id="btn-open-original" class="toolbar-btn" href="#" target="_blank" rel="noopener noreferrer" title="Apri articolo originale">
+            <span>Originale</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div id="reader-content" class="reader-scroll">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+{
+  "categories": [
+    {
+      "id": "saggi-e-idee",
+      "name": "Saggi & Idee",
+      "description": "Lettura lenta, priorità alta",
+      "priority": "high",
+      "feeds": [
+        {
+          "name": "Aeon",
+          "url": "https://aeon.co/feed.rss",
+          "siteUrl": "https://aeon.co"
+        },
+        {
+          "name": "Astral Codex Ten",
+          "url": "https://www.astralcodexten.com/feed",
+          "siteUrl": "https://www.astralcodexten.com"
+        },
+        {
+          "name": "Quanta Magazine",
+          "url": "https://api.quantamagazine.org/feed/",
+          "siteUrl": "https://www.quantamagazine.org"
+        },
+        {
+          "name": "JA Westenberg",
+          "url": "https://www.joanwestenberg.com/feed/",
+          "siteUrl": "https://www.joanwestenberg.com"
+        },
+        {
+          "name": "Dwarkesh Patel",
+          "url": "https://www.dwarkesh.com/feed?sectionId=21898",
+          "siteUrl": "https://www.dwarkesh.com"
+        },
+        {
+          "name": "Cal Newport",
+          "url": "https://calnewport.com/blog/feed/",
+          "siteUrl": "https://calnewport.com/blog/"
+        },
+        {
+          "name": "The Atlantic",
+          "url": "https://www.theatlantic.com/feed/all/",
+          "siteUrl": "https://www.theatlantic.com"
+        }
+      ]
+    },
+    {
+      "id": "economia-e-news",
+      "name": "Economia & News",
+      "description": "Da filtrare bene",
+      "priority": "medium",
+      "feeds": [
+        {
+          "name": "The Economist - The World This Week",
+          "url": "https://www.economist.com/rss/the_world_this_week_rss.xml",
+          "siteUrl": "https://www.economist.com/the-world-this-week"
+        },
+        {
+          "name": "The Economist - Finance & Economics",
+          "url": "https://www.economist.com/finance-and-economics/rss.xml",
+          "siteUrl": "https://www.economist.com/finance-and-economics"
+        },
+        {
+          "name": "Marginal Revolution",
+          "url": "https://marginalrevolution.com/feed",
+          "siteUrl": "https://marginalrevolution.com"
+        },
+        {
+          "name": "Valigia Blu",
+          "url": "https://www.valigiablu.it/feed/",
+          "siteUrl": "https://www.valigiablu.it"
+        },
+        {
+          "name": "Semafor",
+          "url": "https://www.semafor.com/rss.xml",
+          "siteUrl": "https://www.semafor.com"
+        },
+        {
+          "name": "Phastidio.net",
+          "url": "https://phastidio.net/feed/",
+          "siteUrl": "https://phastidio.net"
+        }
+      ]
+    },
+    {
+      "id": "oggi-news",
+      "name": "Oggi - News",
+      "description": "Sezioni selezionate de Il Post, deduplicate e limitate agli ultimi 8 articoli",
+      "priority": "medium",
+      "maxCategoryItems": 8,
+      "feeds": [
+        {
+          "name": "Il Post - Mondo",
+          "url": "https://www.ilpost.it/mondo/feed/",
+          "siteUrl": "https://www.ilpost.it/mondo/"
+        },
+        {
+          "name": "Il Post - Italia",
+          "url": "https://www.ilpost.it/italia/feed/",
+          "siteUrl": "https://www.ilpost.it/italia/"
+        },
+        {
+          "name": "Il Post - Politica",
+          "url": "https://www.ilpost.it/politica/feed/",
+          "siteUrl": "https://www.ilpost.it/politica/"
+        },
+        {
+          "name": "Il Post - Economia",
+          "url": "https://www.ilpost.it/economia/feed/",
+          "siteUrl": "https://www.ilpost.it/economia/"
+        },
+        {
+          "name": "Il Post - Tecnologia",
+          "url": "https://www.ilpost.it/tecnologia/feed/",
+          "siteUrl": "https://www.ilpost.it/tecnologia/"
+        }
+      ]
+    },
+    {
+      "id": "podcast",
+      "name": "Podcast",
+      "description": "Conversazioni e approfondimenti audio",
+      "priority": "medium",
+      "feeds": [
+        {
+          "name": "Deep Questions (Cal Newport)",
+          "url": "https://feeds.megaphone.fm/BVLLC6571400024",
+          "siteUrl": "https://www.thedeeplife.com/listen/"
+        },
+        {
+          "name": "Office Hours (Arthur C. Brooks)",
+          "url": "https://anchor.fm/s/107fc00dc/podcast/rss",
+          "siteUrl": "https://arthurbrooks.com"
+        },
+        {
+          "name": "Decoding the Gurus",
+          "url": "https://feeds.captivate.fm/decoding-the-gurus/",
+          "siteUrl": "https://decoding-the-gurus.captivate.fm"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "name": "Video",
+      "description": "Canali YouTube selezionati via RSS nativo",
+      "priority": "low",
+      "feeds": [
+        {
+          "name": "WesaChannel",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaM-zH6ji5kWncFMaBBc7Yg",
+          "siteUrl": "https://www.youtube.com/channel/UCaM-zH6ji5kWncFMaBBc7Yg",
+          "channelId": "UCaM-zH6ji5kWncFMaBBc7Yg"
+        },
+        {
+          "name": "Breaking Italy",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4V3oCikXeSqYQr0hBMARwg",
+          "siteUrl": "https://www.youtube.com/channel/UC4V3oCikXeSqYQr0hBMARwg",
+          "channelId": "UC4V3oCikXeSqYQr0hBMARwg"
+        },
+        {
+          "name": "Michele Boldrin",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMOiTfbUXxUFqJJtCQGHrrA",
+          "siteUrl": "https://www.youtube.com/channel/UCMOiTfbUXxUFqJJtCQGHrrA",
+          "channelId": "UCMOiTfbUXxUFqJJtCQGHrrA"
+        }
+      ]
+    }
+  ]
+}

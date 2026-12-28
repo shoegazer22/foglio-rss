@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="2.0">
+  <head>
+    <title>Low-Noise Personal RSS Feeds</title>
+    <dateCreated>Mon, 28 Dec 2026 21:41:22 GMT</dateCreated>
+  </head>
+  <body>
+    <outline text="Saggi &amp; Idee" title="Saggi &amp; Idee">
+      <outline type="rss" text="Aeon" title="Aeon" xmlUrl="https://aeon.co/feed.rss" htmlUrl="https://aeon.co"/>
+      <outline type="rss" text="Astral Codex Ten" title="Astral Codex Ten" xmlUrl="https://www.astralcodexten.com/feed" htmlUrl="https://www.astralcodexten.com"/>
+      <outline type="rss" text="Quanta Magazine" title="Quanta Magazine" xmlUrl="https://api.quantamagazine.org/feed/" htmlUrl="https://www.quantamagazine.org"/>
+      <outline type="rss" text="JA Westenberg" title="JA Westenberg" xmlUrl="https://www.joanwestenberg.com/feed/" htmlUrl="https://www.joanwestenberg.com"/>
+      <outline type="rss" text="Dwarkesh Patel" title="Dwarkesh Patel" xmlUrl="https://www.dwarkesh.com/feed?sectionId=21898" htmlUrl="https://www.dwarkesh.com"/>
+      <outline type="rss" text="Cal Newport" title="Cal Newport" xmlUrl="https://calnewport.com/blog/feed/" htmlUrl="https://calnewport.com/blog/"/>
+      <outline type="rss" text="The Atlantic" title="The Atlantic" xmlUrl="https://www.theatlantic.com/feed/all/" htmlUrl="https://www.theatlantic.com"/>
+    </outline>
+    <outline text="Economia &amp; News" title="Economia &amp; News">
+      <outline type="rss" text="The Economist - The World This Week" title="The Economist - The World This Week" xmlUrl="https://www.economist.com/rss/the_world_this_week_rss.xml" htmlUrl="https://www.economist.com/the-world-this-week"/>
+      <outline type="rss" text="The Economist - Finance &amp; Economics" title="The Economist - Finance &amp; Economics" xmlUrl="https://www.economist.com/finance-and-economics/rss.xml" htmlUrl="https://www.economist.com/finance-and-economics"/>
+      <outline type="rss" text="Marginal Revolution" title="Marginal Revolution" xmlUrl="https://marginalrevolution.com/feed" htmlUrl="https://marginalrevolution.com"/>
+      <outline type="rss" text="Valigia Blu" title="Valigia Blu" xmlUrl="https://www.valigiablu.it/feed/" htmlUrl="https://www.valigiablu.it"/>
+      <outline type="rss" text="Semafor" title="Semafor" xmlUrl="https://www.semafor.com/rss.xml" htmlUrl="https://www.semafor.com"/>
+      <outline type="rss" text="Phastidio.net" title="Phastidio.net" xmlUrl="https://phastidio.net/feed/" htmlUrl="https://phastidio.net"/>
+    </outline>
+    <outline text="Oggi - News" title="Oggi - News">
+      <outline type="rss" text="Il Post - Mondo" title="Il Post - Mondo" xmlUrl="https://www.ilpost.it/mondo/feed/" htmlUrl="https://www.ilpost.it/mondo/"/>
+      <outline type="rss" text="Il Post - Italia" title="Il Post - Italia" xmlUrl="https://www.ilpost.it/italia/feed/" htmlUrl="https://www.ilpost.it/italia/"/>
+      <outline type="rss" text="Il Post - Politica" title="Il Post - Politica" xmlUrl="https://www.ilpost.it/politica/feed/" htmlUrl="https://www.ilpost.it/politica/"/>
+      <outline type="rss" text="Il Post - Economia" title="Il Post - Economia" xmlUrl="https://www.ilpost.it/economia/feed/" htmlUrl="https://www.ilpost.it/economia/"/>
+      <outline type="rss" text="Il Post - Tecnologia" title="Il Post - Tecnologia" xmlUrl="https://www.ilpost.it/tecnologia/feed/" htmlUrl="https://www.ilpost.it/tecnologia/"/>
+    </outline>
+    <outline text="Podcast" title="Podcast">
+      <outline type="rss" text="Deep Questions (Cal Newport)" title="Deep Questions (Cal Newport)" xmlUrl="https://feeds.megaphone.fm/BVLLC6571400024" htmlUrl="https://www.thedeeplife.com/listen/"/>
+      <outline type="rss" text="Office Hours (Arthur C. Brooks)" title="Office Hours (Arthur C. Brooks)" xmlUrl="https://anchor.fm/s/107fc00dc/podcast/rss" htmlUrl="https://arthurbrooks.com"/>
+      <outline type="rss" text="Decoding the Gurus" title="Decoding the Gurus" xmlUrl="https://feeds.captivate.fm/decoding-the-gurus/" htmlUrl="https://decoding-the-gurus.captivate.fm"/>
+    </outline>
+    <outline text="Video" title="Video">
+      <outline type="rss" text="WesaChannel" title="WesaChannel" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCaM-zH6ji5kWncFMaBBc7Yg" htmlUrl="https://www.youtube.com/channel/UCaM-zH6ji5kWncFMaBBc7Yg"/>
+      <outline type="rss" text="Breaking Italy" title="Breaking Italy" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UC4V3oCikXeSqYQr0hBMARwg" htmlUrl="https://www.youtube.com/channel/UC4V3oCikXeSqYQr0hBMARwg"/>
+      <outline type="rss" text="Michele Boldrin" title="Michele Boldrin" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCMOiTfbUXxUFqJJtCQGHrrA" htmlUrl="https://www.youtube.com/channel/UCMOiTfbUXxUFqJJtCQGHrrA"/>
+    </outline>
+  </body>
+</opml>
