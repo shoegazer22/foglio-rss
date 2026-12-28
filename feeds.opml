@@ -2,7 +2,7 @@
 <opml version="2.0">
   <head>
     <title>Low-Noise Personal RSS Feeds</title>
-    <dateCreated>Mon, 28 Dec 2026 22:17:19 GMT</dateCreated>
+    <dateCreated>Mon, 28 Dec 2026 22:33:55 GMT</dateCreated>
   </head>
   <body>
     <outline text="Saggi &amp; Idee" title="Saggi &amp; Idee">
@@ -14,7 +14,12 @@
       <outline type="rss" text="Cal Newport" title="Cal Newport" xmlUrl="https://calnewport.com/blog/feed/" htmlUrl="https://calnewport.com/blog/"/>
       <outline type="rss" text="The Atlantic" title="The Atlantic" xmlUrl="https://www.theatlantic.com/feed/all/" htmlUrl="https://www.theatlantic.com"/>
     </outline>
+    <outline text="Cultura" title="Cultura">
+      <outline type="rss" text="Il Tascabile" title="Il Tascabile" xmlUrl="https://www.iltascabile.com/feed/" htmlUrl="https://www.iltascabile.com"/>
+      <outline type="rss" text="MUBI Notebook" title="MUBI Notebook" xmlUrl="https://mubi.com/it/notebook/posts.rss" htmlUrl="https://mubi.com/it/notebook"/>
+    </outline>
     <outline text="Economia &amp; News" title="Economia &amp; News">
+      <outline type="rss" text="Internazionale" title="Internazionale" xmlUrl="https://www.internazionale.it/feed" htmlUrl="https://www.internazionale.it"/>
       <outline type="rss" text="The Economist - The World This Week" title="The Economist - The World This Week" xmlUrl="https://www.economist.com/rss/the_world_this_week_rss.xml" htmlUrl="https://www.economist.com/the-world-this-week"/>
       <outline type="rss" text="The Economist - Finance &amp; Economics" title="The Economist - Finance &amp; Economics" xmlUrl="https://www.economist.com/finance-and-economics/rss.xml" htmlUrl="https://www.economist.com/finance-and-economics"/>
       <outline type="rss" text="Marginal Revolution" title="Marginal Revolution" xmlUrl="https://marginalrevolution.com/feed" htmlUrl="https://marginalrevolution.com"/>
@@ -22,7 +27,7 @@
       <outline type="rss" text="Semafor" title="Semafor" xmlUrl="https://www.semafor.com/rss.xml" htmlUrl="https://www.semafor.com"/>
       <outline type="rss" text="Phastidio.net" title="Phastidio.net" xmlUrl="https://phastidio.net/feed/" htmlUrl="https://phastidio.net"/>
     </outline>
-    <outline text="Oggi - News" title="Oggi - News">
+    <outline text="News" title="News">
       <outline type="rss" text="Il Post - Mondo" title="Il Post - Mondo" xmlUrl="https://www.ilpost.it/mondo/feed/" htmlUrl="https://www.ilpost.it/mondo/"/>
       <outline type="rss" text="Il Post - Italia" title="Il Post - Italia" xmlUrl="https://www.ilpost.it/italia/feed/" htmlUrl="https://www.ilpost.it/italia/"/>
       <outline type="rss" text="Il Post - Politica" title="Il Post - Politica" xmlUrl="https://www.ilpost.it/politica/feed/" htmlUrl="https://www.ilpost.it/politica/"/>
