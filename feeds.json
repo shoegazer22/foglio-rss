@@ -57,7 +57,7 @@
         },
         {
           "name": "MUBI Notebook",
-          "url": "https://mubi.com/it/notebook/posts.rss",
+          "url": "https://mubi.com/notebook/posts.rss",
           "siteUrl": "https://mubi.com/it/notebook"
         }
       ]
@@ -70,8 +70,9 @@
       "feeds": [
         {
           "name": "Internazionale",
-          "url": "https://www.internazionale.it/feed",
+          "url": "https://www.internazionale.it/sitemaps/rss.xml",
           "siteUrl": "https://www.internazionale.it"
+        
         },
         {
           "name": "The Economist - The World This Week",
