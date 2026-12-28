@@ -60,6 +60,7 @@
     activeView: "today",
     selectedId: null,
     showRead: false,
+    focusMode: false,
     theme: loadPreference(STORAGE_KEYS.theme, ["light", "sepia", "dark"], "light"),
     fontSize: loadPreference(STORAGE_KEYS.fontSize, ["sm", "md", "lg", "xl"], "md"),
   };
@@ -78,6 +79,10 @@
     btnToggleReadFilter: document.getElementById("btn-toggle-read-filter"),
     btnMarkSectionRead: document.getElementById("btn-mark-section-read"),
     btnBackToList: document.getElementById("btn-back-to-list"),
+    btnToggleFocus: document.getElementById("btn-toggle-focus"),
+    btnToggleFocusLabel: document.getElementById("btn-toggle-focus-label"),
+    iconFocusExpand: document.getElementById("icon-focus-expand"),
+    iconFocusCollapse: document.getElementById("icon-focus-collapse"),
     readerActions: document.getElementById("reader-actions"),
     readerContent: document.getElementById("reader-content"),
     btnToggleRead: document.getElementById("btn-toggle-read"),
@@ -222,6 +227,18 @@
       return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${mins}:${pad(secs)}`;
     }
     return str;
+  }
+
+  function estimateReadingMinutes(item) {
+    if (typeof item.readingTimeMinutes === "number" && item.readingTimeMinutes > 0) {
+      return item.readingTimeMinutes;
+    }
+    const raw = item.contentHtml || item.excerpt || "";
+    const plain = raw.replace(/<[^>]+>/g, " ").trim();
+    if (!plain) return null;
+    const words = plain.split(/\s+/).filter(Boolean).length;
+    if (words === 0) return null;
+    return Math.max(1, Math.ceil(words / 200));
   }
 
   function escapeHtml(str) {
@@ -397,37 +414,81 @@
     const isSaved = state.savedIds.has(item.id);
     const isSelected = state.selectedId === item.id;
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "article-row";
-    btn.setAttribute("role", "listitem");
-    btn.dataset.id = item.id;
-    if (isRead) btn.classList.add("is-read");
-    if (isSelected) btn.classList.add("selected");
+    const row = document.createElement("div");
+    row.className = "article-row";
+    row.setAttribute("role", "listitem");
+    row.setAttribute("tabindex", "0");
+    row.dataset.id = item.id;
+    if (isRead) row.classList.add("is-read");
+    if (isSelected) row.classList.add("selected");
 
-    const timeText = item.duration
+    const estMin = estimateReadingMinutes(item);
+    const timeBadge = item.duration
       ? formatDuration(item.duration)
-      : item.readingTimeMinutes
-      ? `${item.readingTimeMinutes} min`
+      : estMin
+      ? `~${estMin} min`
       : "";
     const dateText = formatShortDate(item.published);
-    const rightMeta = [dateText, timeText].filter(Boolean).join(" · ");
 
-    const bookmarkSvg = isSaved
-      ? `<span class="row-saved-mark" aria-label="Salvato"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>`
-      : "";
-
-    btn.innerHTML = `
+    row.innerHTML = `
       <div class="row-meta">
-        <span class="row-source">${escapeHtml(item.source)}</span>
-        <span class="row-meta-right">${bookmarkSvg}<span>${escapeHtml(rightMeta)}</span></span>
+        <span class="row-source-group">
+          <span class="row-source">${escapeHtml(item.source)}</span>
+          ${timeBadge ? `<span class="row-reading-time">· ${escapeHtml(timeBadge)}</span>` : ""}
+        </span>
+        <span class="row-meta-right">
+          ${dateText ? `<span class="row-date">${escapeHtml(dateText)}</span>` : ""}
+          <span class="row-quick-actions">
+            <button
+              type="button"
+              class="row-quick-btn ${isRead ? "is-active" : ""}"
+              data-quick="read"
+              title="${isRead ? "Segna come da leggere" : "Segna come letto"}"
+              aria-label="${isRead ? "Segna come da leggere" : "Segna come letto"}"
+              aria-pressed="${isRead ? "true" : "false"}"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button
+              type="button"
+              class="row-quick-btn ${isSaved ? "is-active" : ""}"
+              data-quick="save"
+              title="${isSaved ? "Rimuovi dai salvati" : "Salva per dopo"}"
+              aria-label="${isSaved ? "Rimuovi dai salvati" : "Salva per dopo"}"
+              aria-pressed="${isSaved ? "true" : "false"}"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+          </span>
+        </span>
       </div>
       <h2 class="row-title">${escapeHtml(item.title)}</h2>
       ${item.excerpt ? `<p class="row-excerpt">${escapeHtml(item.excerpt)}</p>` : ""}
     `;
 
-    btn.addEventListener("click", () => selectArticle(item.id));
-    return btn;
+    row.addEventListener("click", (evt) => {
+      const quickBtn = evt.target.closest("[data-quick]");
+      if (quickBtn) {
+        evt.stopPropagation();
+        if (quickBtn.dataset.quick === "read") {
+          toggleReadFromList(item.id);
+        } else if (quickBtn.dataset.quick === "save") {
+          toggleSave(item.id);
+        }
+        return;
+      }
+      selectArticle(item.id);
+    });
+
+    row.addEventListener("keydown", (evt) => {
+      if (evt.target !== row) return;
+      if (evt.key === "Enter" || evt.key === " ") {
+        evt.preventDefault();
+        selectArticle(item.id);
+      }
+    });
+
+    return row;
   }
 
   function renderFinishedTodayBlock(compact = false) {
@@ -698,6 +759,36 @@
     renderAll();
   }
 
+  function toggleReadFromList(id) {
+    if (!id) return;
+    const wasSelected = state.selectedId === id;
+    if (state.readIds.has(id)) {
+      state.readIds.delete(id);
+    } else {
+      state.readIds.add(id);
+      if (wasSelected && !state.showRead) {
+        const remaining = getFlatVisibleItems().filter((x) => x.id !== id && !state.readIds.has(x.id));
+        state.selectedId = !isMobileViewport() && remaining.length > 0 ? remaining[0].id : null;
+      }
+    }
+    saveIdSet(STORAGE_KEYS.read, state.readIds);
+    renderAll();
+  }
+
+  function setFocusMode(enabled) {
+    state.focusMode = Boolean(enabled);
+    el.app.classList.toggle("focus-mode", state.focusMode);
+    if (el.btnToggleFocus) {
+      el.btnToggleFocus.classList.toggle("is-active", state.focusMode);
+      el.btnToggleFocus.setAttribute("aria-pressed", state.focusMode ? "true" : "false");
+    }
+    if (el.btnToggleFocusLabel) {
+      el.btnToggleFocusLabel.textContent = state.focusMode ? "Esci Focus" : "Focus";
+    }
+    if (el.iconFocusExpand) el.iconFocusExpand.hidden = state.focusMode;
+    if (el.iconFocusCollapse) el.iconFocusCollapse.hidden = !state.focusMode;
+  }
+
   function markReadAndAdvance(id) {
     const visibleBefore = getFlatVisibleItems();
     const idx = visibleBefore.findIndex((x) => x.id === id);
@@ -777,6 +868,10 @@
       setMobileView("list");
     });
 
+    if (el.btnToggleFocus) {
+      el.btnToggleFocus.addEventListener("click", () => setFocusMode(!state.focusMode));
+    }
+
     el.btnToggleReadFilter.addEventListener("click", () => {
       state.showRead = !state.showRead;
       const visible = getFlatVisibleItems();
@@ -813,6 +908,10 @@
         toggleRead(state.selectedId);
       } else if (evt.key === "s" && state.selectedId) {
         toggleSave(state.selectedId);
+      } else if (evt.key === "f" && !isMobileViewport()) {
+        setFocusMode(!state.focusMode);
+      } else if (evt.key === "Escape" && state.focusMode) {
+        setFocusMode(false);
       } else if (evt.key === "o" && state.selectedId) {
         const item = state.itemsById.get(state.selectedId);
         if (item && item.link) window.open(item.link, "_blank", "noopener,noreferrer");
