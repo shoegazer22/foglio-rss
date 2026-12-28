@@ -44,11 +44,35 @@
       ]
     },
     {
+      "id": "cultura",
+      "name": "Cultura",
+      "description": "Libri, cinema e critica culturale",
+      "priority": "medium",
+      "maxCategoryItems": 6,
+      "feeds": [
+        {
+          "name": "Il Tascabile",
+          "url": "https://www.iltascabile.com/feed/",
+          "siteUrl": "https://www.iltascabile.com"
+        },
+        {
+          "name": "MUBI Notebook",
+          "url": "https://mubi.com/it/notebook/posts.rss",
+          "siteUrl": "https://mubi.com/it/notebook"
+        }
+      ]
+    },
+    {
       "id": "economia-e-news",
       "name": "Economia & News",
       "description": "Da filtrare bene",
       "priority": "medium",
       "feeds": [
+        {
+          "name": "Internazionale",
+          "url": "https://www.internazionale.it/feed",
+          "siteUrl": "https://www.internazionale.it"
+        },
         {
           "name": "The Economist - The World This Week",
           "url": "https://www.economist.com/rss/the_world_this_week_rss.xml",
@@ -83,7 +107,7 @@
     },
     {
       "id": "oggi-news",
-      "name": "Oggi - News",
+      "name": "News",
       "description": "Sezioni selezionate de Il Post, deduplicate e limitate agli ultimi 8 articoli",
       "priority": "medium",
       "maxCategoryItems": 8,
